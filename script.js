@@ -13,9 +13,50 @@ const mapsData = [
         name: "Haven",
         image: "images/maps/Haven.png",
         sites: [
-            { id: "a", name: "Точка A", walls: [] },
-            { id: "b", name: "Точка B", walls: [] },
-            { id: "c", name: "Точка C", walls: [] }
+            { id: "a", name: "Точка A", walls: [
+
+                {
+                    image: "images/haven/a/A (Site).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=18m35s"
+                },   
+                {
+                    image: "images/haven/a/A (Site)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=18m47s"
+                },   
+                {
+                    image: "images/haven/a/A (Site)-3.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=18m55s"
+                },   
+                {
+                    image: "images/haven/a/A (Site)-4.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=19m52s"
+                },   
+                {
+                    image: "images/haven/a/A (Garden).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=20m29s"
+                },   
+
+            ] },
+            { id: "b", name: "Точка B", walls: [
+
+                 {
+                    image: "images/haven/b/B (Back).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=21m17s"
+                },  
+
+            ] },
+            { id: "c", name: "Точка C", walls: [
+
+                {
+                    image: "images/haven/c/C (Site).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=22m50s"
+                }, 
+                {
+                    image: "images/haven/c/C (Site)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=23m7s"
+                }, 
+
+            ] }
         ]
     },
     {
@@ -32,8 +73,59 @@ const mapsData = [
         name: "Breeze",
         image: "images/maps/Breeze.png",
         sites: [
-            { id: "a", name: "Точка A", walls: [] },
-            { id: "b", name: "Точка B", walls: [] }
+            { id: "a", name: "Точка A", walls: [
+
+                {
+                    image: "images/breeze/a/A (Site).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=13m53s"
+                },
+                {
+                    image: "images/breeze/a/A (Site)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=14m15s"
+                },
+                {
+                    image: "images/breeze/a/A (Site)-3.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=16m11s"
+                },
+                {
+                    image: "images/breeze/a/A (Site)-4.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=16m16s"
+                },
+                {
+                    image: "images/breeze/a/A (Bridge).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=16m21s"
+                },
+                {
+                    image: "images/breeze/a/A (Main).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=16m34s"
+                },
+
+            ] },
+            { id: "b", name: "Точка B", walls: [
+
+                {
+                    image: "images/breeze/b/B (Site).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=17m9s"
+                },
+                {
+                    image: "images/breeze/b/B (Wall).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=17m41s"
+                },
+
+            ] },
+            { id: "mid", name: "Mid", walls: [
+
+                {
+                    image: "images/breeze/mid/Mid (Bottom).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=17m58s"
+                },
+                {
+                    image: "images/breeze/mid/Mid (Top).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=18m25s"
+                },
+              
+
+            ] },
         ]
     },
     {
@@ -53,10 +145,54 @@ const mapsData = [
         sites: [
             { id: "a", name: "Точка A", walls: [
 
-
+                {
+                    image: "images/sunset/a/A (Elblow).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=7m8s"
+                },
+                {
+                    image: "images/sunset/a/A (Main).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=8m8s"
+                },
+                {
+                    image: "images/sunset/a/A (Main)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=8m20s"
+                },
+                {
+                    image: "images/sunset/a/A (Site).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=8m33s"
+                },
 
             ] },
-            { id: "b", name: "Точка B", walls: [] }
+            { id: "b", name: "Точка B", walls: [
+
+                {
+                    image: "images/sunset/b/B (Site).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=9m42s"
+                },
+                {
+                    image: "images/sunset/b/B (Site)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=10m9s"
+                },
+                {
+                    image: "images/sunset/b/B (Main).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=10m15s"
+                },
+
+            ] },
+
+                        { id: "mid", name: "Mid", walls: [
+
+                {
+                    image: "images/sunset/mid/Mid (Bottom).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=12m30s"
+                },
+                {
+                    image: "images/sunset/mid/Mid (Courtyard).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=13m19s"
+                },
+
+            ] },
+
         ]
     },
     {
@@ -266,7 +402,7 @@ const renderWalls = (mapId, siteId) => {
                 <div class="wall-info">
                     <h3>${title}</h3>
                     <a href="${wall.video}" target="_blank" rel="noopener noreferrer" class="wall-link">
-                        ▶ Смотреть видео
+                        ▶ Смотреть видео (youtube)
                     </a>
                 </div>
             </article>
