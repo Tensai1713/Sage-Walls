@@ -1,0 +1,310 @@
+const mapsData = [
+    {
+        id: "ascent",
+        name: "Ascent",
+        image: "images/maps/Ascent.png",
+        sites: [
+            { id: "a", name: "Точка A", walls: [] },
+            { id: "b", name: "Точка B", walls: [] }
+        ]
+    },
+    {
+        id: "haven",
+        name: "Haven",
+        image: "images/maps/Haven.png",
+        sites: [
+            { id: "a", name: "Точка A", walls: [] },
+            { id: "b", name: "Точка B", walls: [] },
+            { id: "c", name: "Точка C", walls: [] }
+        ]
+    },
+    {
+        id: "split",
+        name: "Split",
+        image: "images/maps/Split.png",
+        sites: [
+            { id: "a", name: "Точка A", walls: [] },
+            { id: "b", name: "Точка B", walls: [] }
+        ]
+    },
+    {
+        id: "breeze",
+        name: "Breeze",
+        image: "images/maps/Breeze.png",
+        sites: [
+            { id: "a", name: "Точка A", walls: [] },
+            { id: "b", name: "Точка B", walls: [] }
+        ]
+    },
+    {
+        id: "lotus",
+        name: "Lotus",
+        image: "images/maps/Lotus.png",
+        sites: [
+            { id: "a", name: "Точка A", walls: [] },
+            { id: "b", name: "Точка B", walls: [] },
+            { id: "c", name: "Точка C", walls: [] }
+        ]
+    },
+    {
+        id: "sunset",
+        name: "Sunset",
+        image: "images/maps/Sunset.png",
+        sites: [
+            { id: "a", name: "Точка A", walls: [
+
+
+
+            ] },
+            { id: "b", name: "Точка B", walls: [] }
+        ]
+    },
+    {
+        id: "summit",
+        name: "Summit",
+        image: "images/maps/Summit.png",
+        sites: [
+            { id: "a", name: "Точка A", walls: [
+
+                {
+                    image: "images/summit/a/A (Main).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=8s"
+                },
+                {
+                    image: "images/summit/a/A (Main)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=33s"
+                },
+                {
+                    image: "images/summit/a/A (Main)-3.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=2m35s"
+                },
+                {
+                    image: "images/summit/a/A (Site).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=44s"
+                },
+                {
+                    image: "images/summit/a/A (Site)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=1m38s"
+                },
+                {
+                    image: "images/summit/a/A (Art).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=1m56s"
+                },
+                {
+                    image: "images/summit/a/A (Art)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=2m7s"
+                },
+                {
+                    image: "images/summit/a/A-Mid (Bend).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=2m47s"
+                },
+            ] },
+            { id: "mid", name: "Mid", walls: [
+
+                {
+                    image: "images/summit/mid/Mid (Window).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=4m2s"
+                },
+
+            ] },
+
+            { id: "b", name: "Точка B", walls: [
+
+                {
+                    image: "images/summit/b/B (Link).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=4m16s"
+                },
+                {
+                    image: "images/summit/b/B (Drop).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=5m24s"
+                },
+                {
+                    image: "images/summit/b/B (Site).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=5m36s"
+                },
+                {
+                    image: "images/summit/b/B (Site)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=6m1s"
+                },
+                {
+                    image: "images/summit/b/B (Tower).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=6m11s"
+                },
+                {
+                    image: "images/summit/b/B (Main).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=6m40s"
+                },
+
+            ] }
+        ]
+    }
+];
+
+const state = {
+    view: 'maps',
+    mapId: null,
+    siteId: null
+};
+
+
+const attachBackButton = () => {
+    const backBtn = document.querySelector('#back-btn');
+    if (backBtn) {
+        backBtn.addEventListener('click', goBack);
+    }
+};
+
+const app = document.querySelector('#app');
+
+const getSiteWord = (count) => {
+    if (count === 1) return 'точка';
+    if (count >= 2 && count <= 4) return 'точки';
+    return 'точек';
+};
+
+const renderPageHeader = (title) => {
+    const showBack = state.view !== 'maps';
+    return `
+        <div class="page-header">
+            <h2>${title}</h2>
+            ${showBack ? '<button id="back-btn" type="button">← Назад</button>' : ''}
+        </div>
+    `;
+};
+
+const getTotalWalls = (map) => {
+    return map.sites.reduce((total, site) => total + site.walls.length, 0);
+};
+
+const renderMaps = () => {
+    state.view = 'maps';
+    state.mapId = null;
+    state.siteId = null;
+
+    const visibleMaps = mapsData.filter(map => getTotalWalls(map) > 0);
+
+    const cardsHtml = visibleMaps.map(map => `
+        <article class="card map-card" data-action="show-sites" data-map="${map.id}">
+            <img class="map-bg" src="${map.image}" alt="${map.name}" loading="lazy">
+            <div class="card-content">
+                <h3 class="card-title">${map.name}</h3>
+                <p class="card-subtitle">Стены: ${getTotalWalls(map)}</p>
+            </div>
+        </article>
+    `).join('');
+
+    app.innerHTML = `${renderPageHeader('Выберите карту')}<div class="grid">${cardsHtml}</div>`;
+    attachBackButton();
+    applyStagger('.grid');
+};
+
+const renderSites = (mapId) => {
+    state.view = 'sites';
+    state.mapId = mapId;
+    state.siteId = null;
+
+    const map = mapsData.find(m => m.id === mapId);
+    if (!map) return;
+
+    const cardsHtml = map.sites.map(site => `
+        <article class="card" data-action="show-walls" data-map="${map.id}" data-site="${site.id}">
+            <div class="card-content">
+                <h3 class="card-title">${site.name}</h3>
+                <p class="card-subtitle">Стены: ${site.walls.length}</p>
+            </div>
+        </article>
+    `).join('');
+
+    app.innerHTML = `${renderPageHeader(`${map.name}: Выберите точку`)}<div class="grid">${cardsHtml}</div>`;
+    attachBackButton();
+    applyStagger('.grid');
+};
+
+const getTitleFromImage = (imagePath, fallbackIndex) => {
+    return imagePath.split('/').pop().replace(/\.[^.]+$/, '') || `Вариант ${fallbackIndex}`;
+};
+
+const applyStagger = (selector) => {
+    const container = app.querySelector(selector);
+    if (!container) return;
+
+    const items = container.querySelectorAll('.card, .wall-item');
+    const animationDuration = 0.1;
+
+    items.forEach((el, i) => {
+        el.style.animationDelay = `${0.45 + i * animationDuration}s`;
+    });
+};
+
+const renderWalls = (mapId, siteId) => {
+    state.view = 'walls';
+    state.mapId = mapId;
+    state.siteId = siteId;
+
+    const map = mapsData.find(m => m.id === mapId);
+    const site = map?.sites.find(s => s.id === siteId);
+
+    if (!map || !site) return;
+
+    if (site.walls.length === 0) {
+        app.innerHTML = `
+            ${renderPageHeader(`${map.name} — ${site.name}`)}
+            <div class="empty-state">
+                <p>Пока нет добавленных стен для этой точки.</p>
+                <p class="hint">Добавьте объекты в массив walls в файле script.js</p>
+            </div>
+        `;
+        attachBackButton();
+        return;
+    }
+
+    const wallsHtml = site.walls.map((wall, index) => {
+        const title = wall.title || getTitleFromImage(wall.image, index + 1);
+        return `
+            <article class="wall-item">
+                <img src="${wall.image}" alt="${title}" loading="lazy">
+                <div class="wall-info">
+                    <h3>${title}</h3>
+                    <a href="${wall.video}" target="_blank" rel="noopener noreferrer" class="wall-link">
+                        ▶ Смотреть видео
+                    </a>
+                </div>
+            </article>
+        `;
+    }).join('');
+
+    app.innerHTML = `${renderPageHeader(`${map.name} — ${site.name}`)}<div class="walls-list">${wallsHtml}</div>`;
+    attachBackButton();
+    applyStagger('.walls-list');
+};
+
+
+
+const goBack = () => {
+    if (state.view === 'walls') {
+        renderSites(state.mapId);
+    } else if (state.view === 'sites') {
+        renderMaps();
+    }
+};
+
+app.addEventListener('click', (event) => {
+    const card = event.target.closest('.card');
+    if (!card) return;
+
+    const action = card.dataset.action;
+    const mapId = card.dataset.map;
+    const siteId = card.dataset.site;
+
+    if (action === 'show-sites' && mapId) {
+        renderSites(mapId);
+    } else if (action === 'show-walls' && mapId && siteId) {
+        renderWalls(mapId, siteId);
+    }
+});
+
+
+
+
+
+renderMaps();
