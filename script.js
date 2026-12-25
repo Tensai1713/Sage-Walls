@@ -4,7 +4,7 @@ const mapsData = [
         name: "Ascent",
         image: "images/maps/Ascent.png",
         sites: [
-            { id: "a", name: "Точка A", walls: [
+            { id: "a", name: "Side A", walls: [
 
                 {
                     image: "images/ascent/a/A (Main).jpg",
@@ -36,7 +36,7 @@ const mapsData = [
                 }, 
                 
             ] },
-            { id: "b", name: "Точка B", walls: [
+            { id: "b", name: "Side B", walls: [
 
                 {
                     image: "images/ascent/b/B (Site).jpg",
@@ -113,7 +113,7 @@ const mapsData = [
         name: "Haven",
         image: "images/maps/Haven.png",
         sites: [
-            { id: "a", name: "Точка A", walls: [
+            { id: "a", name: "Side A", walls: [
 
                 {
                     image: "images/haven/a/A (Site).jpg",
@@ -137,7 +137,7 @@ const mapsData = [
                 },   
 
             ] },
-            { id: "b", name: "Точка B", walls: [
+            { id: "b", name: "Side B", walls: [
 
                  {
                     image: "images/haven/b/B (Back).jpg",
@@ -145,7 +145,7 @@ const mapsData = [
                 },  
 
             ] },
-            { id: "c", name: "Точка C", walls: [
+            { id: "c", name: "Site C", walls: [
 
                 {
                     image: "images/haven/c/C (Site).jpg",
@@ -164,7 +164,7 @@ const mapsData = [
         name: "Split",
         image: "images/maps/Split.png",
         sites: [
-            { id: "a", name: "Точка A", walls: [
+            { id: "a", name: "Side A", walls: [
 
                 {
                     image: "images/split/a/A (Ramps).jpg",
@@ -201,7 +201,7 @@ const mapsData = [
                 
 
             ] },
-            { id: "b", name: "Точка B", walls: [
+            { id: "b", name: "Side B", walls: [
 
                 {
                     image: "images/split/b/B (Site).jpg",
@@ -270,7 +270,7 @@ const mapsData = [
         name: "Breeze",
         image: "images/maps/Breeze.png",
         sites: [
-            { id: "a", name: "Точка A", walls: [
+            { id: "a", name: "Side A", walls: [
 
                 {
                     image: "images/breeze/a/A (Site).jpg",
@@ -298,7 +298,7 @@ const mapsData = [
                 },
 
             ] },
-            { id: "b", name: "Точка B", walls: [
+            { id: "b", name: "Side B", walls: [
 
                 {
                     image: "images/breeze/b/B (Site).jpg",
@@ -330,7 +330,7 @@ const mapsData = [
         name: "Lotus",
         image: "images/maps/Lotus.png",
         sites: [
-            { id: "a", name: "Точка A", walls: [
+            { id: "a", name: "Side A", walls: [
 
                 {
                     image: "images/lotus/a/A (Tree).jpg",
@@ -346,7 +346,7 @@ const mapsData = [
                 },
 
             ] },
-            { id: "b", name: "Точка B", walls: [
+            { id: "b", name: "Side B", walls: [
 
                 {
                     image: "images/lotus/b/B (Main).jpg",
@@ -358,7 +358,7 @@ const mapsData = [
                 },
 
             ] },
-            { id: "c", name: "Точка C", walls: [
+            { id: "c", name: "Site C", walls: [
 
                 {
                     image: "images/lotus/c/C (Bend).jpg",
@@ -393,7 +393,7 @@ const mapsData = [
         name: "Sunset",
         image: "images/maps/Sunset.png",
         sites: [
-            { id: "a", name: "Точка A", walls: [
+            { id: "a", name: "Side A", walls: [
 
                 {
                     image: "images/sunset/a/A (Elblow).jpg",
@@ -413,7 +413,7 @@ const mapsData = [
                 },
 
             ] },
-            { id: "b", name: "Точка B", walls: [
+            { id: "b", name: "Side B", walls: [
 
                 {
                     image: "images/sunset/b/B (Site).jpg",
@@ -450,7 +450,7 @@ const mapsData = [
         name: "Summit",
         image: "images/maps/Summit.png",
         sites: [
-            { id: "a", name: "Точка A", walls: [
+            { id: "a", name: "Side A", walls: [
 
                 {
                     image: "images/summit/a/A (Main).jpg",
@@ -494,7 +494,7 @@ const mapsData = [
 
             ] },
 
-            { id: "b", name: "Точка B", walls: [
+            { id: "b", name: "Side B", walls: [
 
                 {
                     image: "images/summit/b/B (Link).jpg",
@@ -542,18 +542,14 @@ const attachBackButton = () => {
 
 const app = document.querySelector('#app');
 
-const getSiteWord = (count) => {
-    if (count === 1) return 'точка';
-    if (count >= 2 && count <= 4) return 'точки';
-    return 'точек';
-};
+
 
 const renderPageHeader = (title) => {
     const showBack = state.view !== 'maps';
     return `
         <div class="page-header">
             <h2>${title}</h2>
-            ${showBack ? '<button id="back-btn" type="button">← Назад</button>' : ''}
+            ${showBack ? '<button id="back-btn" type="button">← Back</button>' : ''}
         </div>
     `;
 };
@@ -574,12 +570,12 @@ const renderMaps = () => {
             <img class="map-bg" src="${map.image}" alt="${map.name}" loading="lazy">
             <div class="card-content">
                 <h3 class="card-title">${map.name}</h3>
-                <p class="card-subtitle">Стены: ${getTotalWalls(map)}</p>
+                <p class="card-subtitle">Walls: ${getTotalWalls(map)}</p>
             </div>
         </article>
     `).join('');
 
-    app.innerHTML = `${renderPageHeader('Выберите карту')}<div class="grid">${cardsHtml}</div>`;
+    app.innerHTML = `${renderPageHeader('Select a map')}<div class="grid">${cardsHtml}</div>`;
     attachBackButton();
     applyStagger('.grid');
 };
@@ -596,18 +592,17 @@ const renderSites = (mapId) => {
         <article class="card" data-action="show-walls" data-map="${map.id}" data-site="${site.id}">
             <div class="card-content">
                 <h3 class="card-title">${site.name}</h3>
-                <p class="card-subtitle">Стены: ${site.walls.length}</p>
+                <p class="card-subtitle">Walls: ${site.walls.length}</p>
             </div>
         </article>
     `).join('');
 
-    app.innerHTML = `${renderPageHeader(`${map.name}: Выберите точку`)}<div class="grid">${cardsHtml}</div>`;
-    attachBackButton();
+    app.innerHTML = `${renderPageHeader(`${map.name}: Select a side`)}<div class="grid">${cardsHtml}</div>`;    attachBackButton();
     applyStagger('.grid');
 };
 
 const getTitleFromImage = (imagePath, fallbackIndex) => {
-    return imagePath.split('/').pop().replace(/\.[^.]+$/, '') || `Вариант ${fallbackIndex}`;
+    return imagePath.split('/').pop().replace(/\.[^.]+$/, '') || `Variant ${fallbackIndex}`;
 };
 
 const applyStagger = (selector) => {
@@ -636,8 +631,7 @@ const renderWalls = (mapId, siteId) => {
         app.innerHTML = `
             ${renderPageHeader(`${map.name} — ${site.name}`)}
             <div class="empty-state">
-                <p>Пока нет добавленных стен для этой точки.</p>
-                <p class="hint">Добавьте объекты в массив walls в файле script.js</p>
+                <p>No walls added for this location yet.</p>
             </div>
         `;
         attachBackButton();
@@ -652,7 +646,7 @@ const renderWalls = (mapId, siteId) => {
                 <div class="wall-info">
                     <h3>${title}</h3>
                     <a href="${wall.video}" target="_blank" rel="noopener noreferrer" class="wall-link">
-                        ▶ Смотреть видео (youtube)
+                        ▶ Watch on YouTube
                     </a>
                 </div>
             </article>
