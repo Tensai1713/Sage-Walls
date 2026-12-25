@@ -4,8 +4,108 @@ const mapsData = [
         name: "Ascent",
         image: "images/maps/Ascent.png",
         sites: [
-            { id: "a", name: "Точка A", walls: [] },
-            { id: "b", name: "Точка B", walls: [] }
+            { id: "a", name: "Точка A", walls: [
+
+                {
+                    image: "images/ascent/a/A (Main).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=38m2s"
+                }, 
+                {
+                    image: "images/ascent/a/A (Site).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=38m11s"
+                }, 
+                {
+                    image: "images/ascent/a/A (Site)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=38m21s"
+                }, 
+                {
+                    image: "images/ascent/a/A (Site)-3.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=38m40s"
+                }, 
+                {
+                    image: "images/ascent/a/A (Site)-4.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=38m46s"
+                }, 
+                {
+                    image: "images/ascent/a/A (Site)-5.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=39m26s"
+                }, 
+                {
+                    image: "images/ascent/a/A (Tree).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=38m29s"
+                }, 
+                
+            ] },
+            { id: "b", name: "Точка B", walls: [
+
+                {
+                    image: "images/ascent/b/B (Site).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=40m44s"
+                },
+                {
+                    image: "images/ascent/b/B (Site)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=40m55s"
+                },
+                {
+                    image: "images/ascent/b/B (Site)-3.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=41m13s"
+                },
+                {
+                    image: "images/ascent/b/B (Site)-4.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=41m28s"
+                },
+                {
+                    image: "images/ascent/b/B (Site)-5.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=41m43s"
+                },
+                {
+                    image: "images/ascent/b/B (Site)-6.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=42m26s"
+                },
+                {
+                    image: "images/ascent/b/B (Main).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=44m32s"
+                },
+                {
+                    image: "images/ascent/b/B (Lobby).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=45m57s"
+                },
+                {
+                    image: "images/ascent/b/B (CT Spawn).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=47m18s"
+                },
+
+            ] },
+
+            { id: "mid", name: "Mid", walls: [
+
+                {
+                    image: "images/ascent/mid/Mid (Market).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=44m55s"
+                },
+                {
+                    image: "images/ascent/mid/Mid (Market)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=45m32s"
+                },
+                {
+                    image: "images/ascent/mid/Mid (Market)-3.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=46m54s"
+                },
+                {
+                    image: "images/ascent/mid/Mid (Pizza).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=45m25s"
+                },
+                {
+                    image: "images/ascent/mid/Mid (Top).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=46m26s"
+                },
+                {
+                    image: "images/ascent/mid/Mid (Cubby).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=47m58s"
+                },
+
+            ] },
+
         ]
     },
     {
@@ -64,8 +164,105 @@ const mapsData = [
         name: "Split",
         image: "images/maps/Split.png",
         sites: [
-            { id: "a", name: "Точка A", walls: [] },
-            { id: "b", name: "Точка B", walls: [] }
+            { id: "a", name: "Точка A", walls: [
+
+                {
+                    image: "images/split/a/A (Ramps).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=29m31s"
+                }, 
+                {
+                    image: "images/split/a/A (Ramps)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=30m25s"
+                }, 
+                {
+                    image: "images/split/a/A (Ramps)-3.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=30m38s"
+                }, 
+                {
+                    image: "images/split/a/A (Site).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=29m39s"
+                }, 
+                {
+                    image: "images/split/a/A (Site)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=31m7s"
+                }, 
+                {
+                    image: "images/split/a/A (Back).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=31m16s"
+                }, 
+                {
+                    image: "images/split/a/A (Tower).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=30m4s"
+                }, 
+                {
+                    image: "images/split/a/A (Tower)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=31m45s"
+                }, 
+                
+
+            ] },
+            { id: "b", name: "Точка B", walls: [
+
+                {
+                    image: "images/split/b/B (Site).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=32m28s"
+                },   
+                {
+                    image: "images/split/b/B (Site)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=32m39s"
+                },   
+                {
+                    image: "images/split/b/B (Site)-3.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=32m50s"
+                },   
+                {
+                    image: "images/split/b/B (Site)-4.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=33m6s"
+                },   
+                {
+                    image: "images/split/b/B (Site)-5.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=33m56s"
+                },   
+                {
+                    image: "images/split/b/B (Site)-6.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=34m46s"
+                },   
+
+            ] },
+
+                { id: "mid", name: "Mid", walls: [
+
+                {
+                    image: "images/split/mid/Mid (Sewer).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=34m58s"
+                },
+                {
+                    image: "images/split/mid/Mid (Top).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=35m45s"
+                },
+                {
+                    image: "images/split/mid/Mid (Tower).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=35m58s"
+                },
+            
+                {
+                    image: "images/split/mid/Mid (Tower)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=36m49s"
+                },
+                {
+                    image: "images/split/mid/Mid (Tower)-3.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=37m14s"
+                },
+                {
+                    image: "images/split/mid/Mid (Vent).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=37m35s"
+                },
+            
+
+            ] },
+
+            
+
         ]
     },
     {
@@ -133,9 +330,62 @@ const mapsData = [
         name: "Lotus",
         image: "images/maps/Lotus.png",
         sites: [
-            { id: "a", name: "Точка A", walls: [] },
-            { id: "b", name: "Точка B", walls: [] },
-            { id: "c", name: "Точка C", walls: [] }
+            { id: "a", name: "Точка A", walls: [
+
+                {
+                    image: "images/lotus/a/A (Tree).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=24m29s"
+                },
+                {
+                    image: "images/lotus/a/A (Top).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=25m1s"
+                },
+                {
+                    image: "images/lotus/a/A (Hut).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=25m14s"
+                },
+
+            ] },
+            { id: "b", name: "Точка B", walls: [
+
+                {
+                    image: "images/lotus/b/B (Main).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=26m6s"
+                },
+                {
+                    image: "images/lotus/b/B (Site).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=26m14s"
+                },
+
+            ] },
+            { id: "c", name: "Точка C", walls: [
+
+                {
+                    image: "images/lotus/c/C (Bend).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=26m37s"
+                },
+                {
+                    image: "images/lotus/c/C (Hall).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=26m54s"
+                },
+                {
+                    image: "images/lotus/c/C (Waterfall).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=27m15s"
+                },
+                {
+                    image: "images/lotus/c/C (Waterfall)-2.jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=27m22s"
+                },
+                {
+                    image: "images/lotus/c/C (Lobby).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=28m11s"
+                },
+                {
+                    image: "images/lotus/c/C (Mound).jpg",
+                    video: "https://www.youtube.com/watch?v=q_T8EqfYNlE&t=28m27s"
+                },
+
+            ] }
         ]
     },
     {
