@@ -640,12 +640,13 @@ const renderWalls = (mapId, siteId) => {
 
     const wallsHtml = site.walls.map((wall, index) => {
         const title = wall.title || getTitleFromImage(wall.image, index + 1);
+        const youtubeUrl = `${wall.video}${wall.video.includes('?') ? '&' : '?'}feature=share`;
         return `
             <article class="wall-item">
                 <img src="${wall.image}" alt="${title}" loading="lazy">
                 <div class="wall-info">
                     <h3>${title}</h3>
-                    <a href="${wall.video}" target="_blank" rel="noopener noreferrer" class="wall-link">
+                    <a href="${youtubeUrl}" target="_blank" rel="noopener noreferrer" class="wall-link">
                         ▶ Watch on YouTube
                     </a>
                 </div>
@@ -657,8 +658,6 @@ const renderWalls = (mapId, siteId) => {
     attachBackButton();
     applyStagger('.walls-list');
 };
-
-
 
 const goBack = () => {
     if (state.view === 'walls') {
