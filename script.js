@@ -617,6 +617,56 @@ const applyStagger = (selector) => {
     });
 };
 
+const parseTimestamp = (url) => {
+    const match = url.match(/t=(\d+m)?(\d+)s?/);
+    if (!match) return 0;
+    const minutes = match[1] ? parseInt(match[1]) : 0;
+    const seconds = parseInt(match[2]);
+    return minutes * 60 + seconds;
+};
+
+const getEmbedUrl = (url) => {
+    const videoId = url.match(/[?&]v=([^&]+)/)?.[1];
+    if (!videoId) return url;
+    const start = parseTimestamp(url);
+    return `https://www.youtube.com/embed/${videoId}?start=${start}&autoplay=1`;
+};
+
+const openVideoModal = (url) => {
+    const modal = document.createElement('div');
+    modal.className = 'video-modal';
+    modal.innerHTML = `
+        <button class="close-btn" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+    </button>
+    <iframe src="${getEmbedUrl(url)}" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+`;
+
+    const closeBtn = modal.querySelector('.close-btn');
+    closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeVideoModal();
+    });
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeVideoModal();
+    });
+
+    document.body.appendChild(modal);
+    document.body.style.overflow = 'hidden';
+};
+
+const closeVideoModal = () => {
+    const modal = document.querySelector('.video-modal');
+    if (modal) {
+        modal.remove();
+        document.body.style.overflow = '';
+    }
+};
+
 const renderWalls = (mapId, siteId) => {
     state.view = 'walls';
     state.mapId = mapId;
@@ -640,15 +690,14 @@ const renderWalls = (mapId, siteId) => {
 
     const wallsHtml = site.walls.map((wall, index) => {
         const title = wall.title || getTitleFromImage(wall.image, index + 1);
-        const youtubeUrl = `${wall.video}${wall.video.includes('?') ? '&' : '?'}feature=share`;
         return `
             <article class="wall-item">
                 <img src="${wall.image}" alt="${title}" loading="lazy">
                 <div class="wall-info">
                     <h3>${title}</h3>
-                    <a href="${youtubeUrl}" target="_blank" rel="noopener noreferrer" class="wall-link">
-                        ▶ Watch on YouTube
-                    </a>
+                    <button class="wall-link play-btn" data-url="${wall.video}">
+                        ▶ Watch video
+                    </button>
                 </div>
             </article>
         `;
@@ -669,20 +718,25 @@ const goBack = () => {
 
 app.addEventListener('click', (event) => {
     const card = event.target.closest('.card');
-    if (!card) return;
+    if (card) {
+        const action = card.dataset.action;
+        const mapId = card.dataset.map;
+        const siteId = card.dataset.site;
+        if (action === 'show-sites' && mapId) renderSites(mapId);
+        else if (action === 'show-walls' && mapId && siteId) renderWalls(mapId, siteId);
+        return;
+    }
 
-    const action = card.dataset.action;
-    const mapId = card.dataset.map;
-    const siteId = card.dataset.site;
-
-    if (action === 'show-sites' && mapId) {
-        renderSites(mapId);
-    } else if (action === 'show-walls' && mapId && siteId) {
-        renderWalls(mapId, siteId);
+    const playBtn = event.target.closest('.play-btn');
+    if (playBtn) {
+        openVideoModal(playBtn.dataset.url);
+        return;
     }
 });
 
-
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeVideoModal();
+});
 
 
 
